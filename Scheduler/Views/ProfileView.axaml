@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Scheduler.ViewModels"
+             x:Class="Scheduler.Views.ProfileView"
+             x:DataType="vm:ProfileViewModel">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="20" Spacing="10">
+      <TextBlock Text="Update Profile" FontSize="18" FontWeight="Bold"/>
+      <!-- name -->
+      <TextBlock Text="Name"/>
+      <TextBox Text="{Binding Name, Mode=TwoWay}"/>
+      <!-- username -->
+      <TextBlock Text="Username"/>
+      <TextBox Text="{Binding Username, Mode=TwoWay}"/>
+      <!-- email -->
+      <TextBlock Text="Email"/>
+      <TextBox Text="{Binding Email, Mode=TwoWay}"/>
+      <!-- password -->
+      <TextBlock Text="Password"/>
+      <TextBox Watermark="New Password" 
+              Text="{Binding NewPassword, Mode=TwoWay}"
+              PasswordChar="•"/>
+              
+      <TextBox Watermark="Confirm Password" 
+              Text="{Binding ConfirmPassword, Mode=TwoWay}"
+              PasswordChar="•"/>
+      <!-- show only for staff -->
+      <StackPanel IsVisible="{Binding IsStaff}">
+        <TextBlock Text="Department"/>
+        <ComboBox Items="{Binding AllDepartments}" 
+                  SelectedItem="{Binding DepartmentInput, Mode=TwoWay}"
+                  Width="200">
+          <ComboBox.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding}"/>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+        <!-- show for client -->
+      <StackPanel IsVisible="{Binding IsClient}">
+        <TextBlock Text="Preferred Category"/>
+        <ComboBox Items="{Binding AllCategories}" 
+                  SelectedItem="{Binding CategoryInput, Mode=TwoWay}"
+                  Width="200">
+          <ComboBox.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding}"/>
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </StackPanel>
+
+      <Button Content="Update Profile"
+              Command="{Binding UpdateProfileCommand}"
+              HorizontalAlignment="Center"
+              Width="150"
+              Margin="0,20,0,0"/>
+      <!-- Status -->
+      <TextBlock Text="{Binding UpdateStatus}"
+                    Foreground="{DynamicResource SystemAccentColorBrush}"
+                    TextWrapping="Wrap"
+                    HorizontalAlignment="Center"/>
+    </StackPanel>
+  </ScrollViewer>
+  
+</UserControl>

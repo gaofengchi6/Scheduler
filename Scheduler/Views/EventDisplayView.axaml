@@ -1,0 +1,100 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Scheduler.ViewModels"
+             x:Class="Scheduler.Views.EventDisplayView"
+             x:DataType="vm:EventDisplayViewModel">
+
+    <Design.DataContext>
+        <vm:EventDisplayViewModel/>
+    </Design.DataContext>
+
+    <StackPanel Margin="20" Spacing="15">
+        <TextBlock Text="Event Details" 
+                   FontSize="20" 
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+
+        <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto, Auto">
+            <!-- Title -->
+            <TextBlock Text="Title:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Title}" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"/>
+
+            <!-- Start Time -->
+            <TextBlock Text="Start Time:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding StartTime, StringFormat='{}{0:MM/dd/yyyy hh:mm tt}'}" 
+                      Grid.Row="1" Grid.Column="1" VerticalAlignment="Center"/>
+
+            <!-- End Time -->
+            <TextBlock Text="End Time:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding EndTime, StringFormat='{}{0:MM/dd/yyyy hh:mm tt}'}" 
+                      Grid.Row="2" Grid.Column="1" VerticalAlignment="Center"/>
+
+            <!-- Room -->
+            <TextBlock Text="Room:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Room.Name}" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center"/>
+
+            <!-- Category -->
+            <TextBlock Text="Category:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Category}" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center"/>
+
+            <!-- Department -->
+            <TextBlock Text="Department:" Grid.Row="5" Grid.Column="0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Department}" Grid.Row="5" Grid.Column="1" VerticalAlignment="Center"/>
+
+            <!-- Organizer -->
+            <TextBlock Text="Organizer:" Grid.Row="6" Grid.Column="0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Organizer.Name}" Grid.Row="6" Grid.Column="1" VerticalAlignment="Center"/>
+
+            <!-- Capacity -->
+            <TextBlock Text="Capacity:" Grid.Row="7" Grid.Column="0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding MaxCapacity}" Grid.Row="7" Grid.Column="1" VerticalAlignment="Center"/>
+
+            <TextBlock Text="CurrentRegistration:" Grid.Row="8" Grid.Column="0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding CurrentRegistrations}" Grid.Row="8" Grid.Column="1" VerticalAlignment="Center"/>
+        </Grid>
+        <Border BorderBrush="#DDDDDD" BorderThickness="1" Padding="10" Margin="0,20">
+        <StackPanel Spacing="10">
+                <TextBlock Text="Registered Users:" 
+                        FontWeight="Bold"/>
+                <ListBox Items="{Binding RegisteredUsers}" Height="200">
+                <ListBox.ItemTemplate>
+                        <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding UserName}" FontStyle="Italic"/>
+                        </StackPanel>
+                        </DataTemplate>
+                </ListBox.ItemTemplate>
+                </ListBox>
+        </StackPanel>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,20,0,0">
+                <Button Content="Back to List" 
+                        Command="{Binding BackCommand}"/>
+                <Button Content="Edit" 
+                        Command="{Binding EditCommand}"
+                        IsVisible="{Binding CanEdit}"/>
+                <Button Content="Save" 
+                        Command="{Binding SaveCommand}"
+                        IsVisible="{Binding IsEditing}"/>
+                <Button Content="Cancel" 
+                        Command="{Binding CancelCommand}"
+                        IsVisible="{Binding IsEditing}"/>
+                <Button Content="Delete" 
+                        Command="{Binding DeleteCommand}"
+                        IsVisible="{Binding CanDelete}"
+                        Classes="Danger"/>
+                <Button Content="Unregister" 
+                        Command="{Binding UnregisterCommand}"
+                        IsVisible="{Binding IsUserRegistered}"
+                        Classes="Warning"
+                        Margin="5,0"/>
+        </StackPanel>
+
+        <TextBlock Text="{Binding SaveResult}"
+                   Foreground="{DynamicResource SystemAccentColorBrush}"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"/>
+    </StackPanel>
+</UserControl> 

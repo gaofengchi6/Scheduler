@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Scheduler.ViewModels"
+             x:Class="Scheduler.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+
+    <Design.DataContext>
+        <vm:LoginViewModel/>
+    </Design.DataContext>
+
+    <StackPanel Margin="20" Spacing="15">
+        <TextBlock Text="Login" 
+                   FontSize="20" 
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+        
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+            <RadioButton Content="Login as Staff" 
+                         IsChecked="{Binding IsStaffLogin}"/>
+            <RadioButton Content="Login as Client" 
+                         IsChecked="{Binding !IsStaffLogin}"/>
+        </StackPanel>
+        
+        <TextBox Watermark="Username" 
+                 Text="{Binding Username, Mode=TwoWay}"/>
+        
+        <TextBox Watermark="Password" 
+                 Text="{Binding Password, Mode=TwoWay}"
+                 PasswordChar="•"/>
+        
+        <Button Content="Login" 
+                Command="{Binding LoginCommand}"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                VerticalContentAlignment="Center"
+                Margin="0,20,0,0"
+                Height="40"/>
+        
+        <TextBlock Text="{Binding LoginResult}"
+                Foreground="{DynamicResource SystemAccentColorBrush}"
+                TextWrapping="Wrap"
+                HorizontalAlignment="Center"/>
+    </StackPanel>
+</UserControl>

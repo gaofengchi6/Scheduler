@@ -1,0 +1,171 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Scheduler.ViewModels"
+             xmlns:models="clr-namespace:Scheduler.Models" 
+             xmlns:local="using:Scheduler"
+             x:Class="Scheduler.Views.RoomListView"
+             x:DataType="vm:RoomListViewModel">
+    
+    <UserControl.Resources>
+        <local:EqualityConverter x:Key="EqualityConverter"/>
+        <local:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
+    </UserControl.Resources>
+
+    <DockPanel Margin="10">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <!-- Left panel -->
+        <StackPanel DockPanel.Dock="Left" Width="500" Margin="0,0,10,0">
+            <TextBlock Text="Rooms" FontSize="20" Margin="0,0,0,10"/>
+            
+            <ListBox Items="{Binding Rooms}" 
+                     SelectedItem="{Binding SelectedRoom}"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Vertical" Margin="5">
+                            <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding TypeName}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Add Room: show below the list-->
+            <StackPanel Orientation="Vertical" Margin="0,10,0,0" Spacing="5"
+                        IsVisible="{Binding IsStaff}">
+
+                <StackPanel Orientation="Horizontal" Spacing="5"
+                            IsVisible="{Binding IsAdding, Converter={StaticResource InverseBooleanConverter}}">
+                    <Button Content="Add Office" 
+                            Command="{Binding StartAddOfficeCommand}"
+                            Width="120"/>
+                    <Button Content="Add Classroom" 
+                            Command="{Binding StartAddClassroomCommand}"
+                            Width="120"/>
+                </StackPanel>
+
+                <!-- Add Form -->
+                <Border BorderBrush="#DDDDDD" BorderThickness="1" Padding="10"
+                        IsVisible="{Binding IsAdding}">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="{Binding AddingRoomType, StringFormat='Add New {0}'}" 
+                                   FontWeight="Bold"/>
+                        
+                        <TextBox Watermark="Room Name" 
+                                 Text="{Binding NewRoomName}"/>
+                        <NumericUpDown Minimum="1" Maximum="200" 
+                                       Value="{Binding NewRoomCapacity}"
+                                       Watermark="Capacity"/>
+                        
+                        <!-- Office fields -->
+                        <StackPanel IsVisible="{Binding AddingRoomType, 
+                                            Converter={StaticResource EqualityConverter},
+                                            ConverterParameter={x:Static models:RoomType.Office}}">
+                            <TextBlock Text="Department:"/>
+                            <ComboBox Items="{Binding AllDepartments}" 
+                                      SelectedItem="{Binding NewRoomDepartment}"
+                                      />
+                        </StackPanel>
+                        
+                        <!-- Classroom fields -->
+                        <StackPanel IsVisible="{Binding AddingRoomType, 
+                                            Converter={StaticResource EqualityConverter},
+                                            ConverterParameter={x:Static models:RoomType.Classroom}}">
+                            <CheckBox Content="Is Laboratory" IsChecked="{Binding NewRoomIsLab}"/>
+                        </StackPanel>
+                        
+                        <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Right">
+                            <Button Content="Cancel" 
+                                    Command="{Binding CancelAddCommand}" 
+                                    Width="80"/>
+                            <Button Content="Add" 
+                                    Command="{Binding ConfirmAddCommand}" 
+                                    Width="80"
+                                    IsEnabled="{Binding NewRoomName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        </ScrollViewer>
+        <!-- Right panel-->
+        <Border BorderBrush="#DDDDDD" BorderThickness="2" Padding="20">
+            <StackPanel>
+                <TextBlock Text="Room Details" FontSize="18"/>
+                <!-- Room Details -->
+                <Grid Margin="0,20,0,0"
+                      IsVisible="{Binding SelectedRoom, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Name -->
+                    <TextBlock Text="Name:" Grid.Row="0" Grid.Column="0"/>
+                    <TextBlock Text="{Binding SelectedRoom.Name}" 
+                               Grid.Row="0" Grid.Column="1"
+                               FontWeight="Bold"/>
+                    
+                    <!-- Type -->
+                    <TextBlock Text="Type:" Grid.Row="1" Grid.Column="0" Margin="0,10,0,0"/>
+                    <TextBlock Text="{Binding SelectedRoom.TypeName}" 
+                               Grid.Row="1" Grid.Column="1" Margin="0,10,0,0"/>
+                    
+                    <!-- show for different room -->
+                    <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,10,0,0">
+                        <!-- Department (office only)-->
+                        <TextBlock Text="{Binding DepartmentInfo}"
+                                   IsVisible="{Binding IsOffice}"/>
+                        
+                        <!-- Lab(classroom) -->
+                        <TextBlock Text="This is a lab classroom" IsVisible="{Binding IsClassroomAndLab}"/>
+                        
+                        <!-- Capacity -->
+                        <TextBlock Text="{Binding SelectedRoom.Capacity, StringFormat='Capacity: {0}'}" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Grid>
+                
+                <!-- Edit&Delete Buttons -->
+                <StackPanel Orientation="Horizontal" Spacing="5" Margin="0,20,0,0"
+                            HorizontalAlignment="Right"
+                            IsVisible="{Binding IsStaff}">
+                    <Button Content="Delete" 
+                            Command="{Binding DeleteRoomCommand}"
+                            Width="80"
+                            Classes="Danger"/>
+                    <Button Content="Edit" Command="{Binding StartEditCommand}" />
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" Spacing="5" Margin="0,20,0,0"
+                            HorizontalAlignment="Right"
+                            IsVisible="{Binding IsStaff}">
+                    <StackPanel IsVisible="{Binding IsEditing}">
+                        <TextBlock Text="Edit Room" FontWeight="Bold" Margin="0,10,0,5" />
+
+                        <TextBlock Text="Name:" />
+                        <TextBox Text="{Binding EditRoomName}" />
+
+                        <TextBlock Text="Capacity:" />
+                        <NumericUpDown Minimum="1" Value="{Binding EditRoomCapacity}" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button Content="Save" Command="{Binding SaveEditCommand}" Margin="0,0,10,0"/>
+                            <Button Content="Cancel" Command="{Binding CancelEditCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                <!-- Status  -->
+                <TextBlock Text="{Binding StatusMessage}"
+                           Foreground="{DynamicResource SystemAccentColorBrush}"
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"
+                           Margin="0,10"/>
+            </StackPanel>
+        </Border>
+    </DockPanel>
+</UserControl>

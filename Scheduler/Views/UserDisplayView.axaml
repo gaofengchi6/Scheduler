@@ -1,0 +1,100 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Scheduler.ViewModels"
+             x:Class="Scheduler.Views.UserDisplayView"
+             x:DataType="vm:UserDisplayViewModel">
+
+    <Design.DataContext>
+        <vm:UserDisplayViewModel/>
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="15">
+            <TextBlock Text="User Details" 
+                       FontSize="20" 
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+
+            <!-- User Information -->
+            <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Margin="0,10">
+                <!-- Name -->
+                <TextBlock Text="Name:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Name}" Grid.Row="0" Grid.Column="1" VerticalAlignment="Center"/>
+
+                <!-- Email -->
+                <TextBlock Text="Email:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Email}" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center"/>
+
+                <!-- Username -->
+                <TextBlock Text="Username:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding Username}" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center"/>
+
+                <!-- Date Joined -->
+                <TextBlock Text="Date Joined:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding DateJoined, StringFormat='{}{0:MM/dd/yyyy}'}" 
+                          Grid.Row="3" Grid.Column="1" VerticalAlignment="Center"/>
+
+                <!-- User Type -->
+                <TextBlock Text="User Type:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding UserType}" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center"/>
+
+                <!-- Preferred Category (for clients) -->
+                <TextBlock Text="Preferred Category:" Grid.Row="5" Grid.Column="0" VerticalAlignment="Center"/>
+                <TextBlock Text="{Binding PreferredCategory}" Grid.Row="5" Grid.Column="1" VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Check-ins Section -->
+            <TextBlock Text="Recent Check-ins" 
+                       FontSize="16" 
+                       FontWeight="Bold"
+                       Margin="0,20,0,10"/>
+
+            <ListBox Items="{Binding CheckIns}" Height="200">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="5">
+                            <TextBlock Text="{Binding Event.Title}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding CheckInTime, StringFormat='Checked in at {0:g}'}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Reminders Section -->
+            <TextBlock Text="Active Reminders" 
+                       FontSize="16" 
+                       FontWeight="Bold"
+                       Margin="0,20,0,10"/>
+
+            <ListBox Items="{Binding Reminders}" Height="200">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="5">
+                            <TextBlock Text="{Binding Event.Title}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Message}"/>
+                            <TextBlock Text="{Binding NotifyTime, StringFormat='Notify at {0:g}'}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <!-- Action Buttons -->
+            <StackPanel Orientation="Horizontal" 
+                        HorizontalAlignment="Center" 
+                        Spacing="10"
+                        Margin="0,20,0,0">
+                <Button Content="Back" 
+                        Command="{Binding BackCommand}"/>
+                <Button Content="Delete User" 
+                        Command="{Binding DeleteUserCommand}"
+                        Classes="Danger"/>
+            </StackPanel>
+
+            <!-- Status Message -->
+            <TextBlock Text="{Binding StatusMessage}"
+                       Foreground="{DynamicResource SystemAccentColorBrush}"
+                       TextWrapping="Wrap"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl> 

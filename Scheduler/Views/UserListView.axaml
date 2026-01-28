@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Scheduler.ViewModels"
+             x:Class="Scheduler.Views.UserListView"
+             x:DataType="vm:UserListViewModel">
+
+    <StackPanel Margin="20" Spacing="15">
+        <TextBlock Text="Client Management" 
+                   FontSize="20" 
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"/>
+
+        <!-- Search Box -->
+        <TextBox Text="{Binding SearchText, Mode=TwoWay}"
+                 Watermark="Search clients by name or email..."
+                 Width="300"
+                 HorizontalAlignment="Center"/>
+
+        <!-- Users List -->
+        <ListBox Items="{Binding Users}" 
+                 Height="500">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*, Auto" Margin="5">
+                        <StackPanel Grid.Column="0" Spacing="5">
+                            <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Email}"/>
+                            <TextBlock Text="{Binding PreferredCategory, StringFormat='Preferred Category: {0}'}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" 
+                                  Orientation="Horizontal" 
+                                  Spacing="10" 
+                                  VerticalAlignment="Center">
+                            <Button Content="View Details"
+                                    Command="{Binding DataContext.ViewUserDetailsCommand, 
+                                              RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}"/>
+                            <Button Content="Edit"
+                                    Command="{Binding DataContext.EditUserCommand, 
+                                              RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}"/>
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Status Message -->
+        <TextBlock Text="{Binding SearchResult}"
+                   Foreground="{DynamicResource SystemAccentColorBrush}"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"/>
+    </StackPanel>
+</UserControl>

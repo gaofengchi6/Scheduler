@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Scheduler.ViewModels"
+        x:Class="Scheduler.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Width="1000" Height="1000"
+        Title="Scheduler App">
+    <Window.Styles>
+        <Style Selector="Button">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid ColumnDefinitions="Auto,*">
+        <!-- Navigation Menu -->
+        <StackPanel Grid.Column="0" 
+                    Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                    Width="200"
+                    Spacing="10"
+                    Margin="10"
+                    IsVisible="{Binding !IsLoggedOut}">
+            <Button Content="Profile"
+                    Command="{Binding ProfileCommand}"/>
+            <Button Content="Search Events"
+                    Command="{Binding SearchCommand}"/>
+            <Button Content="Create Event"
+                    Command="{Binding CreateEventCommand}"
+                    IsVisible="{Binding IsStaff}"/>
+            <Button Content="Manage Users"
+                    Command="{Binding ShowUserListCommand}"
+                    IsVisible="{Binding IsStaff}"/>
+            <Button Content="Manage Rooms"
+                    Command="{Binding ManageRoomsCommand}"
+                    IsVisible="{Binding IsStaff}"/>
+            <Button Content="Logout"
+                    Command="{Binding LogoutCommand}"/>
+        </StackPanel>
+
+        <!-- Login/Register Buttons (when logged out) -->
+        <StackPanel Grid.Column="0"
+                    IsVisible="{Binding IsLoggedOut}"
+                    Spacing="10"
+                    Margin="10">
+            <Button Content="Login"
+                    Command="{Binding LoginCommand}"/>
+            <Button Content="Register"
+                    Command="{Binding RegisterCommand}"/>
+        </StackPanel>
+
+        <!-- Main Content -->
+        <ContentControl Grid.Column="1" 
+                       Content="{Binding Content}"/>
+    </Grid>
+</Window>

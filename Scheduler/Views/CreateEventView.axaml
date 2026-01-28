@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Scheduler.ViewModels"
+             xmlns:models="using:Scheduler.Models"
+             x:Class="Scheduler.Views.CreateEventView"
+             x:DataType="vm:CreateEventViewModel">
+
+    <Design.DataContext>
+        <vm:CreateEventViewModel EventService="{x:Null}" Context="{x:Null}" CurrentUser="{x:Null}" MainWindow="{x:Null}"/>
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Margin="20" Spacing="15">
+            <TextBlock Text="Create New Event" 
+                       FontSize="20" 
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+
+            <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" Margin="0,10">
+                <!-- Title -->
+                <TextBlock Text="Title:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding Title}" Grid.Row="0" Grid.Column="1"/>
+
+                <!-- Start Time -->
+                <TextBlock Text="Start Time:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center"/>
+                <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                    <TextBox Text="{Binding StartDateText, Mode=TwoWay}"
+                            Watermark="MM/DD/YYYY"
+                            Width="120"/>
+                    <TextBox Text="{Binding StartTimeText, Mode=TwoWay}"
+                            Watermark="HH:MM AM/PM"
+                            Width="100"/>
+                </StackPanel>
+
+                <!-- End Time -->
+                <TextBlock Text="End Time:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center"/>
+                <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                    <TextBox Text="{Binding EndDateText, Mode=TwoWay}"
+                            Watermark="MM/DD/YYYY"
+                            Width="120"/>
+                    <TextBox Text="{Binding EndTimeText, Mode=TwoWay}"
+                            Watermark="HH:MM AM/PM"
+                            Width="100"/>
+                </StackPanel>
+
+                <!-- Room -->
+                <TextBlock Text="Room:" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="3" Grid.Column="1" 
+                         Items="{Binding AvailableRooms}"
+                         SelectedItem="{Binding SelectedRoom, Mode=TwoWay}"
+                         PlaceholderText="Select a room"
+                         IsEnabled="True">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <!-- Category -->
+                <TextBlock Text="Category:" Grid.Row="4" Grid.Column="0" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="4" Grid.Column="1"
+                         Items="{Binding Categories}"
+                         SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                         PlaceholderText="Select a category"
+                         IsEnabled="True">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <!-- Department -->
+                <TextBlock Text="Department:" Grid.Row="5" Grid.Column="0" VerticalAlignment="Center"/>
+                <ComboBox Grid.Row="5" Grid.Column="1"
+                         Items="{Binding Departments}"
+                         SelectedItem="{Binding SelectedDepartment}"
+                         PlaceholderText="Select a department">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,20,0,0">
+                <Button Content="Create" 
+                        Command="{Binding CreateCommand}"/>
+                <Button Content="Cancel" 
+                        Command="{Binding CancelCommand}"/>
+            </StackPanel>
+
+            <!-- Status Message -->
+            <TextBlock Text="{Binding SaveResult}"
+                       Foreground="{DynamicResource SystemAccentColorBrush}"
+                       TextWrapping="Wrap"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl> 
